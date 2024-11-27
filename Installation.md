@@ -100,7 +100,9 @@ and for soibean:
 make soibeanfilesmade
 ```
 
+## Potential Issues
 
+vgan requires VG as a dependency. If there are issues with making vg, please see https://github.com/vgteam/vg for further documentation. vg requires several packages to install. 
 
 
 
