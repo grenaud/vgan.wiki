@@ -34,7 +34,7 @@ mkdir -P $HOME/share/vgan/damageProfiles/
 mkdir -P $HOME/share/vgan/plottingScripts/
 ```
 Once the folder structure is created, we can download the necessary files. 
-Depending on what subcommand will be used, please find **detailed download descriptions** under the subcommand tab. 
+Find download instructions for [[euka]], [[HaploCart]], and [[soibean]]. 
 
 ## Bioconda
 
