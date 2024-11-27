@@ -5,4 +5,7 @@
 ---
 Table of Content
 1. [[Installation]]
- 
+2. [[euka]]
+3. [[HaploCart]]
+4. [[soibean]]
+5. [[Unit tests]]
