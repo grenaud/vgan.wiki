@@ -8,4 +8,5 @@ Table of Content
 2. [[euka]]
 3. [[HaploCart]]
 4. [[soibean]]
-5. [[Unit tests]]
+5. [[aeDNA example workflow]]
+6. [[Unit tests]]
