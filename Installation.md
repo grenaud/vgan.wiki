@@ -5,7 +5,9 @@
 
 The easiest way to run vgan is to download the static binary. 
 
-### Step 1: Download the static binary. The list of releases is here: https://github.com/grenaud/vgan/tags Each release comes with a static binary. Find the URL of the static binary by right-clicking and selecting "copy link"
+**Step 1**: Download the static binary.
+
+The list of releases is here: https://github.com/grenaud/vgan/tags Each release comes with a static binary. Find the URL of the static binary by right-clicking and selecting "copy link"
 
 ```
 wget [URL TO RELEASE BINARY]
@@ -18,12 +20,12 @@ mkdir -P $HOME/bin/
 cp vgan $HOME/bin/
 ```
 
-### Step 2: Mark the binary executable:
+**Step 2**: Mark the binary executable:
 
 ```
 chmod +x $HOME/bin/vgan
 ```
-### Step 3: Create the vgan folder structure:
+**Step 3**: Create the vgan folder structure:
 ```
 mkdir -P $HOME/share/vgan/euka_dir/
 mkdir -P $HOME/share/vgan/hcfiles/
