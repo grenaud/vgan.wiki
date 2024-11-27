@@ -33,7 +33,8 @@ mkdir -P $HOME/share/vgan/soibean_dir/
 mkdir -P $HOME/share/vgan/damageProfiles/
 mkdir -P $HOME/share/vgan/plottingScripts/
 ```
-Once the folder structure is created, we can download the necessary files. Depending on what subcommand will be used, please find detailed download descriptions under the subcommand tab. 
+Once the folder structure is created, we can download the necessary files. 
+Depending on what subcommand will be used, please find **detailed download descriptions** under the subcommand tab. 
 
 ## Bioconda
 
