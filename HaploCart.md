@@ -9,6 +9,8 @@ Please download HaploCarts necessary graph input files. The files will be automa
 wget -nc -l1 --recursive --no-directories --no-parent -P $HOME/share/vgan/hcfiles/ ftp://ftp.healthtech.dtu.dk:/public/haplocart/hcfiles/
 ```
 
+
+
 ## Quick start
 
 For consensus FASTA:
