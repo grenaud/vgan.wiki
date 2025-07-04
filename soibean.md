@@ -84,15 +84,18 @@ Options:
   --soibean_dir <directory>   Specify the directory containing the soibean files
   --tree_dir <directory>      Specify the directory containing the HKY trees
   --dbprefix <prefix>         Specify the prefix for the database files
-  -o [STR]                    Output file prefix (default: beanOut)
+  -o [STR]                    Output file prefix (default: beanOut) 
   -fq1 <filename>             Specify the input FASTQ file (single-end or first pair)
   -fq2 <filename>             Specify the input FASTQ file (second pair)
+  -g <filename>               Specify the input GAM file (SAFARI output)
   -t <threads>                Specify the number of threads to use (default: 1)
   -z <directory>              Specify the temporary directory for intermediate files (default: /tmp/)
   -i                          Enable interleaved input mode
+ -M <filename>                Specify an alternative minimizer index (default: <prefix>.rec.min) 
+ -P [int]                     Penalty for unsupported paths (default: 7) 
 Damage options:
-  --deam5p                    [.prof] 5p deamination frequency for eukaryotic species (default: no damage)
-  --deam3p                    [.prof] 3p deamination frequency for eukaryotic species (default: no damage)
+  --deam5p [.prof]            5p deamination frequency for eukaryotic species (default: no damage)
+  --deam3p [.prof]            3p deamination frequency for eukaryotic species (default: no damage)
 Markov chain Monte Carlo options:
   --no-mcmc                   The MCMC does not run (default: false)
   --chains [INT]              Define the number of chains for the MCMC (default: 4)
@@ -100,6 +103,10 @@ Markov chain Monte Carlo options:
   --burnin [INT]              Define the burn-in period for the MCMC (default: 75.000)
   --randStart [bool]          Set to get random starting nodes in the tree instead of the signature nodes (default: false)
   -k [INT]                    User defined value of k (k = number of expected sources) (default: not defined)
+Additional output options:
+ --alignment-detail [bool]    Additional TSV file with all match alignment information to identify SNPs (default: false)
+ --pathThres [INT]            Reports all matches in additional TSV file for nodes with a number of paths less or equal to the threshold set (default: all paths)
+
 </pre>
 
 ## soibean output files:
