@@ -43,6 +43,12 @@ For paired-end FASTQ (gzipped okay):
 ```
 ./vgan euka -fq1 [FASTQ file] -fq2 [FASTQ file]
 ```
+euka can take different minimizer files for mapping, which increase/decrease sensitivity and specificity (for a detailed explanation, please see [SAFARI,Rubin, Joshua, et al.](https://doi.org/10.1101/2024.08.12.607489). 
+We generally recommend the ```euka_db.rec.min``` minimizer file, which provides the best ratio of sensitivity and specificity. With very noisy datasets, we recommend the ``` euka_db.con.min ``` minimizer file, which is more specific, but less sensitive. The ```euka_db.sen.min``` file, is very sensitive, but can be very unspecific:
+
+```
+./vgan euka -fq1 [FASTQ file] -M [minimizer file]
+```
 
 For incorporation of ancient damage profiles during the maximum likelihood estimation: 
 ```
@@ -64,6 +70,13 @@ If you specify the ```--outFrag``` option you will be provided with a list of al
 ```
 less -S [output file prefix]_FragNames.tsv | sed '[row number]!d' | sed 's/\t/\n/g' | seqtk subseq [FASTQ input file] - > output.fq
 ```
+
+To make euka less strict in detecting taxa you can use the ```--maxBins``` flag. The default is 0, meaning no bin in the coverage estimation is allowed to have no reads mapping to it, if you set the default higher, it will correspond to the number of bins that are allowed to be empty (have no reads mapping to them). 
+
+```
+./vgan euka -fq1 [FASTQ file] --maxBins 2 
+```
+
 ## euka filter options:
 euka has four filter options to modify the stringency of taxa detection. We always recommend having a first look at your samples with the default parameters. These parameters have been thoroughly tested to provide confident abundance estimations. However, to detect more divergent taxa (for example Formicidae), it may be necessary to adjust the filter parameters. Furthermore, we want to highlight that the reference genomes for many arthropodic species have low-complexity reference genomes and are more prone to spurious alignments. Even with our standard parameter filters, we can see more false-positive detections for these taxa, and results should always be evaluated carefully. Our ~/vgan/share/vgan/euka_dir/euka_db.bins file lists every taxa in our database with their respective bins (for our coverage estimation). The file shows the Node ID range for each bin and the calculated entropy score for this bin.
 
@@ -83,36 +96,40 @@ Example for more conservative parameter settings:
 A list of all of eukas options:
 
 <pre>
-  Input options:
-                --euka_dir [STR]        euka database location (default: current working directory)
-                --dbprefix [STR]        database prefix name (defualt: euka_db)
-                -fq1 [STR]              Input FASTQ file (for merged and single-end reads)
-                -fq2 [STR]              Second input FASTQ file (for paired-end reads)
-                -i                      Paired-end reads are interleaved (default: false)
-                -o [STR]                Output file prefix (default: euka_output)
-                -t                      Number of threads (-1 for all available)
-                -Z                      Temporary directory (default: /tmp)
+ Input options:
+		--euka_dir [STR]	euka database location (default: current wroking directory)
+		--dbprefix [STR]	database prefix name (defualt: euka_db)
+		-fq1 [STR]		Input FASTQ file (for merged and single-end reads)
+		-fq2 [STR]		Second input FASTQ file (for paired-end reads)
+		-i			Paired-end reads are interleaved (default: false)
+		-g [STR]		GAM input file
+		-M [STR]		Alternative minimizer prefix input (defualt: euka_db)
+		-o [STR]		Output file prefix (default: euka_output) 
+		-t			Number of threads (-1 for all available)
+		-Z			Temporary directory (default: /tmp)
 
 Filter options:
-                --minMQ [INT]           Set the mapping quality minimum for a fragment (default: 29)
-                --minFrag [INT]         Minimum amount of fragments that need to map to a group (default: 10)
-                --entropy [double]      Minimum entropy score for a bin to be considered (default: 1.17)
-                --minBins [INT]         Minimum number of bins that need to be available for a group (default: 6)
+		--minMQ [INT]		Set the mapping quality minimum for a fragment (default: 29)
+		--minFrag [INT]		Minimum amount of fragments that need to map to a group (default: 10)
+		--entropy [double]	Minimum entropy score for a bin to be considered (default: 1.17)
+		--minBins [INT]		Minimum number of bins with an entropy higher than the thresold (default: 6)
+		--maxBins [INT]		Maximum number of bins without coverage (default: 0)
 
 Damage options:
-                --deam5p                [.prof] 5p deamination frequency for eukaryotic species (default: no damage)
-                --deam3p                [.prof] 3p deamination frequency for eukaryotic species (default: no damage)
-                -l [INT]                Set length for substitution matrix (default: 5)
-                --out_dir [STR]         Path for output prof-file (default: current working directory)
+		--deam5p		[.prof]	5p deamination frequency for eukaryotic species (default: no damage)
+		--deam3p		[.prof]	3p deamination frequency for eukaryotic species (default: no damage)
+		-l [INT]		Set length for substitution matrix (default: 5)
+		--out_dir [STR]		Path for output prof-file (default: current wroking directory)
 
 Markov chain Monte Carlo options:
-                --no-mcmc               The MCMC does not run (default: false)
-                --iter [INT]            Define the number of iterartions for the MCMC (default: 10000)
-                --burnin [INT]          Define the burnin period for the MCMC (default: 100)
+		--no-mcmc		The MCMC does not run (default: false)
+		--iter [INT]		Define the number of iterartions for the MCMC (default: 10000)
+		--burnin [INT]		Define the burnin period for the MCMC (default: 100)
 
 Additional output option:
-                --outFrag               Outputs a file with all read names per taxonomic group (default: false)
-                --outGroup [string]     Outputs all information about a taxonmic group of interest (default: empty)
+		--outFrag		Outputs a file with all read names per taxonomic group (default: false)
+		--outGroup [string]	Outputs all information about a taxonmic group of interest (default: empty)
+
 </pre>  
 
 
